@@ -108,6 +108,9 @@ def test_get_consumption_since_date(mock_get):
         "fake-api-key", "123456789", "GAS123", "2025-01-01T00:00:00Z"
     )
     assert delta == 3.5
+    assert mock_get.call_args.args[0].startswith(
+        "https://api.oegb-kraken.energy/v1/gas-meter-points/"
+    )
 
 
 @patch("sync_octopus_tado.requests.get")
@@ -227,6 +230,10 @@ def test_sync_octopus_tariffs_to_tado(mock_get):
             "is_period": False,
         },
     ]
+    assert all(
+        call.args[0].startswith("https://api.oegb-kraken.energy/v1/")
+        for call in mock_get.call_args_list
+    )
 
 
 @patch("sync_octopus_tado.requests.get")

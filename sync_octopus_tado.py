@@ -9,6 +9,8 @@ from playwright.async_api import async_playwright
 from PyTado.interface import Tado
 from requests.auth import HTTPBasicAuth
 
+OCTOPUS_API_BASE_URL = "https://api.oegb-kraken.energy/v1"
+
 
 def call_tado_method(tado, *method_names, **kwargs):
     """Call the first available Tado client method from a list of candidates."""
@@ -67,7 +69,7 @@ def fetch_paginated_results(url, api_key):
 
 def get_octopus_account_details(api_key, account_number):
     """Retrieve Octopus account details, including active meter agreements."""
-    url = f"https://api.octopus.energy/v1/accounts/{account_number}/"
+    url = f"{OCTOPUS_API_BASE_URL}/accounts/{account_number}/"
     response = requests.get(url, auth=HTTPBasicAuth(api_key, ""), timeout=30)
 
     if response.status_code != 200:
@@ -121,7 +123,7 @@ def get_octopus_standard_unit_rates(api_key, product_code, tariff_code):
     """Retrieve all unit-rate periods for a gas tariff."""
     encoded_tariff_code = quote(tariff_code, safe="")
     url = (
-        f"https://api.octopus.energy/v1/products/{product_code}/gas-tariffs/"
+        f"{OCTOPUS_API_BASE_URL}/products/{product_code}/gas-tariffs/"
         f"{encoded_tariff_code}/standard-unit-rates/"
     )
     return fetch_paginated_results(url, api_key)
@@ -345,7 +347,7 @@ def get_consumption_since_date(api_key, mprn, gas_serial_number, since_datetime)
         since_datetime = datetime.fromisoformat(since_datetime.replace("Z", "+00:00"))
 
     url = (
-        f"https://api.octopus.energy/v1/gas-meter-points/{mprn}/meters/"
+        f"{OCTOPUS_API_BASE_URL}/gas-meter-points/{mprn}/meters/"
         f"{gas_serial_number}/consumption/?group_by=quarter&period_from="
         f"{since_datetime.isoformat()}Z"
     )
@@ -407,7 +409,7 @@ def get_meter_reading_total_consumption(api_key, mprn, gas_serial_number, tado=N
     )
     period_from = datetime.now() - timedelta(days=1095)  # 3 years back
     url = (
-        f"https://api.octopus.energy/v1/gas-meter-points/{mprn}/meters/"
+        f"{OCTOPUS_API_BASE_URL}/gas-meter-points/{mprn}/meters/"
         f"{gas_serial_number}/consumption/?group_by=quarter&period_from="
         f"{period_from.isoformat()}Z"
     )
