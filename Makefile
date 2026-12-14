@@ -7,33 +7,32 @@ help: ## Show this help message
 	@awk 'BEGIN {FS = ":.*?## "} /^[a-zA-Z_-]+:.*?## / {printf "  %-15s %s\n", $$1, $$2}' $(MAKEFILE_LIST)
 
 install: ## Install production dependencies
-	pip install -r requirements.txt
+	uv sync --no-dev
 
 install-dev: ## Install development dependencies
-	pip install -r requirements-dev.txt
-	pip install -r requirements.txt
+	uv sync --extra dev
 
 install-playwright: ## Install Playwright browsers
-	playwright install
+	uv run playwright install
 
 test: ## Run tests
-	PYTHONPATH=. pytest tests/
+	PYTHONPATH=. uv run pytest tests/
 
 test-verbose: ## Run tests with verbose output
-	PYTHONPATH=. pytest tests/ -v
+	PYTHONPATH=. uv run pytest tests/ -v
 
 test-cov: ## Run tests with coverage
-	PYTHONPATH=. pytest tests/ --cov=sync_octopus_tado --cov-report=html --cov-report=term
+	PYTHONPATH=. uv run pytest tests/ --cov=sync_octopus_tado --cov-report=html --cov-report=term
 
 lint: ## Run linting (flake8)
-	flake8 sync_octopus_tado.py tests/
+	uv run flake8 sync_octopus_tado.py tests/
 
 format: ## Format code with black and isort
-	black sync_octopus_tado.py tests/
-	isort sync_octopus_tado.py tests/
+	uv run black sync_octopus_tado.py tests/
+	uv run isort sync_octopus_tado.py tests/
 
 type-check: ## Run mypy type checking
-	mypy sync_octopus_tado.py
+	uv run mypy sync_octopus_tado.py
 
 check-all: lint type-check test ## Run all checks (lint, type-check, test)
 

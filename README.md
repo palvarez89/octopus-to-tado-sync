@@ -100,12 +100,22 @@ have occurred.
 The GitHub Actions workflow automatically runs the following script:
 
 ```bash
-python sync_octopus_tado.py \
+uv run python sync_octopus_tado.py \
   --tado-email "${{ secrets.TADO_EMAIL }}" \
   --tado-password "${{ secrets.TADO_PASSWORD }}" \
   --mprn "${{ secrets.OCTOPUS_MPRN }}" \
   --gas-serial-number "${{ secrets.OCTOPUS_GAS_SERIAL }}" \
   --octopus-api-key "${{ secrets.OCTOPUS_API_KEY }}"
+```
+
+### Local development
+
+Install the locked development dependencies with [uv](https://docs.astral.sh/uv/):
+
+```bash
+uv sync --locked --extra dev
+make install-playwright
+make check-all
 ```
 
 The script will:
