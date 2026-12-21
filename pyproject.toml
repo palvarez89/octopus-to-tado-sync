@@ -20,7 +20,7 @@ classifiers = [
 ]
 dependencies = [
     "playwright==1.66.0",
-    "python-tado==0.19.2",
+    "python-tado==0.19.5",
     "requests==2.34.2",
 ]
 
